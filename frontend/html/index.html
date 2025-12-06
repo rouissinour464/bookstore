@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bookstore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        #books {
+            margin-top: 20px;
+        }
+        .book-card {
+            background: #ecf0f1;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .book-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Online Bookstore</h1>
+        <p>Browse books and place orders easily!</p>
+    </header>
+    <div class="container">
+        <button onclick="getBooks()">View Books</button>
+        <div id="books"></div>
+    </div>
+
+    <script>
+        function getBooks() {
+            fetch('/api/books')
+                .then(response => response.json())
+                .then(data => {
+                    const booksDiv = document.getElementById('books');
+                    booksDiv.innerHTML = '';
+                    data.forEach(book => {
+                        booksDiv.innerHTML += `
+                            <div class="book-card">
+                                <div class="book-title">${book.title}</div>
+                                <div>Author: ${book.author}</div>
+                                <div>Price: $${book.price}</div>
+                                <div>Stock: ${book.stock}</div>
+                            </div>
+                        `;
+                    });
+                })
+                .catch(err => {
+                    document.getElementById('books').innerHTML = '<p style="color:red;">Error loading books.</p>';
+                });
+        }
+    </script>
+</body>
+</html>
